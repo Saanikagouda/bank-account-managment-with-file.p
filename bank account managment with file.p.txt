@@ -1,0 +1,91 @@
+balance = 10000.0        #1 Initial balance
+pin = "1234"             #2 Default PIN
+transactions = []        #3 Store last transactions
+
+
+def authenticate():
+    global pin
+    attempts = 3         #4 Only 3 attempts allowed
+
+    while attempts > 0:  #5 Loop for PIN attempts
+        if input("Enter PIN: ") == pin:
+            return True  #6 Login success
+        attempts -= 1
+        print("Wrong PIN. Attempts left:", attempts)
+
+    return False         #7 Block after 3 wrong attempts
+
+
+def deposit():
+    global balance, transactions
+    amount = input("Enter deposit amount: ")
+
+    if not amount.isdigit():   #8 Input validation
+        print("Invalid amount\n")
+        return
+
+    amount = float(amount)
+    balance += amount          #9 Add to balance
+    transactions.append(f"Deposited {amount}")
+    print("Balance:", balance, "\n")
+
+
+def withdraw():
+    global balance, transactions
+    amount = input("Enter withdraw amount: ")
+
+    if not amount.isdigit():
+        print("Invalid amount\n")
+        return
+
+    amount = float(amount)
+
+    if amount > balance:       #10 Balance validation
+        print("Insufficient balance\n")
+        return
+
+    balance -= amount          #11 Deduct from balance
+    transactions.append(f"Withdrawn {amount}")
+    print("Balance:", balance, "\n")
+
+
+def mini_statement():
+    print("Last Transactions:")
+    for t in transactions[-5:]:   #12 Show last 5 transactions
+        print(t)
+    print()
+
+
+def change_pin():
+    global pin
+    if input("Enter current PIN: ") == pin:
+        new_pin = input("Enter new 4-digit PIN: ")
+        if new_pin.isdigit() and len(new_pin) == 4:   #13 PIN validation
+            pin = new_pin
+            print("PIN Changed\n")
+        else:
+            print("Invalid PIN format\n")
+    else:
+        print("Wrong current PIN\n")
+
+
+if authenticate():               #14 Start program after login
+    while True:                  #15 Main menu loop
+        print("1.Deposit 2.Withdraw 3.Statement 4.Change PIN 5.Exit")
+        choice = input("Choose: ")
+
+        if choice == "1":
+            deposit()
+        elif choice == "2":
+            withdraw()
+        elif choice == "3":
+            mini_statement()
+        elif choice == "4":
+            change_pin()
+        elif choice == "5":
+            print("Thank you")
+            break                #16 Proper exit
+        else:
+            print("Invalid choice\n")
+else:
+    print("Account Blocked") 
